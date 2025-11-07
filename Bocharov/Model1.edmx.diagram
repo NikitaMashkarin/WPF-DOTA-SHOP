@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="be4254c1a9cc4de1924d0e2adcab352c" Name="Diagram1">
+        <EntityTypeShape EntityType="MashkarinShopDBModel.Makers" Width="1.5" PointX="0.75" PointY="2.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="MashkarinShopDBModel.Orders" Width="1.5" PointX="3" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="MashkarinShopDBModel.Points" Width="1.5" PointX="0.75" PointY="8.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="MashkarinShopDBModel.Products" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="MashkarinShopDBModel.ProductsInOrder" Width="1.5" PointX="5.25" PointY="2" IsExpanded="true" />
+        <EntityTypeShape EntityType="MashkarinShopDBModel.Roles" Width="1.5" PointX="1.5" PointY="14.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="MashkarinShopDBModel.Suppliers" Width="1.5" PointX="0.75" PointY="6.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="MashkarinShopDBModel.sysdiagrams" Width="1.5" PointX="2.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="MashkarinShopDBModel.Users" Width="1.5" PointX="0.75" PointY="11" IsExpanded="true" />
+        <AssociationConnector Association="MashkarinShopDBModel.FK__Products__MakerI__300424B4" ManuallyRouted="false" />
+        <AssociationConnector Association="MashkarinShopDBModel.FK__Orders__PointId__32E0915F" ManuallyRouted="false" />
+        <AssociationConnector Association="MashkarinShopDBModel.FK__Orders__UserId__33D4B598" ManuallyRouted="false" />
+        <AssociationConnector Association="MashkarinShopDBModel.FK__ProductsI__IdOrd__37A5467C" ManuallyRouted="false" />
+        <AssociationConnector Association="MashkarinShopDBModel.FK__Products__Supply__2F10007B" ManuallyRouted="false" />
+        <AssociationConnector Association="MashkarinShopDBModel.FK__ProductsI__IdPro__36B12243" ManuallyRouted="false" />
+        <AssociationConnector Association="MashkarinShopDBModel.FK__Users__RoleId__2C3393D0" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,66 @@
+﻿<Window x:Class="Bocharov.MyWindows.ProductWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Bocharov.Manager"
+        mc:Ignorable="d"
+        Title="ProductWindow" Height="450" Width="800">
+
+    <Window.Resources>
+        <local:MyConverter x:Key="MyConverter"/>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="61*"/>
+            <RowDefinition Height="373*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Background="#7FFF00" Grid.Row="0">
+            <Image Source="/Resources/Icon.png" Width="50" Height="50" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5"/>
+            <TextBlock FontSize="30" HorizontalAlignment="Center" VerticalAlignment="Center">FootGallery</TextBlock>
+        </Grid>
+
+        <ScrollViewer Grid.Row="1">
+            <StackPanel Orientation="Horizontal">
+                <StackPanel>
+                    <TextBlock Text="Фото" Margin="0 0 0 210"/>
+                    <TextBlock Text="Наименование товара" Margin="0 0 0 5"/>
+                    <TextBlock Text="Артикул товара" Margin="0 0 0 5"/>
+                    <TextBlock Text="Категория товара" Margin="0 0 0 5"/>
+                    <TextBlock Text="Описание товара" Margin="0 0 0 85"/>
+                    <TextBlock Text="Производитель" Margin="0 0 0 5"/>
+                    <TextBlock Text="Поставщик" Margin="0 0 0 5"/>
+                    <TextBlock Text="Цена" Margin="0 0 0 5"/>
+                    <TextBlock Text="Единица измерения" Margin="0 0 0 5"/>
+                    <TextBlock Text="Количество на складе" Margin="0 0 0 5"/>
+                    <TextBlock Text="Действующая скидка" Margin="0 0 0 5"/>
+                </StackPanel>
+
+                <StackPanel>
+                    <Image x:Name="picture" Source="{Binding Picture, Converter={StaticResource MyConverter}, ConverterParameter=Source}" Width="300" Height="200"/>
+                    <Button Content="Добавить фото" x:Name="BtnAdd" Click="BtnAdd_Click"/>
+                    <TextBox x:Name="TBName" Text="{Binding Name}" Width="150"/>
+                    <TextBox x:Name="TBArticul" Text="{Binding Articul}" Width="150"/>
+                    <ComboBox x:Name="CBCategory" Width="150" SelectedValue="{Binding Category, Converter={StaticResource MyConverter}, Mode=TwoWay, ConverterParameter=Content}" DisplayMemberPath=".">
+                        <ComboBox.ItemsSource>
+                            <x:Array Type="{x:Type sys:String}" xmlns:sys="clr-namespace:System;assembly=mscorlib">
+                                <sys:String>Мужская обувь</sys:String>
+                                <sys:String>Женская обувь</sys:String>
+                            </x:Array>
+                        </ComboBox.ItemsSource>
+                    </ComboBox>
+                    <TextBox x:Name="TBDescription" Text="{Binding Description}" Width="150" Height="100" TextWrapping="Wrap"/>
+                    <ComboBox x:Name="CBMaker" DisplayMemberPath="Name" Width="150" SelectedValue="{Binding Makers.Id}"/>
+                    <ComboBox x:Name="CBSupp" DisplayMemberPath="Name" Width="150" SelectedValue="{Binding Suppliers.Id}"/>
+                    <TextBox x:Name="TBPrice" Text="{Binding Price}" Width="150"/>
+                    <TextBox x:Name="TBUnit" Text="{Binding Unit}" Width="150"/>
+                    <TextBox x:Name="TBCount" Text="{Binding Count}" Width="150"/>
+                    <TextBox x:Name="TBDiscount" Text="{Binding Discount}" Width="150"/>
+                    <Button x:Name="BtnSave" Content="Сохранить" Click="BtnSave_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>
